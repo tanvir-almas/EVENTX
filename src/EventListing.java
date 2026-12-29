@@ -31,6 +31,14 @@ public abstract class EventListing {
     }
 
 
+    public static EventListing create(String type, int id, String name, LocalDate date,
+                               String venue, double price, String extra) {
+        return switch (type) {
+            case "Concert" -> new ConcertEvent(id, name, date, venue, price, extra);
+            case "Seminar" -> new SeminarEvent(id, name, date, venue, price, extra);
+            case "Sports" -> new SportsEvent(id, name, date, venue, price, extra);
+            default -> throw new IllegalArgumentException("Unknown event type: " + type);
+        };
 
     public int getId() { return id; }
     public String getName() { return name; }
