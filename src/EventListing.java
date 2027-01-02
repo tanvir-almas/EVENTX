@@ -1,5 +1,5 @@
 public abstract class EventListing {
-    // private: other classes must use the getters
+
     private final int id;
     private String name;
     private String date;
@@ -16,7 +16,7 @@ public abstract class EventListing {
         this.extra = extra;
     }
 
-    // every child class must write these two
+
     public abstract String getType();
     public abstract String getExtraLabel();
 
